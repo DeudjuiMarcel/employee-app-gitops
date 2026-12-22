@@ -1,0 +1,23 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: employee-app-route
+  namespace: app
+spec:
+  parentRefs:
+    - name: employee-app-gateway   # Gateway définie à l'étape 5
+  hostnames:
+    - "employee.local"
+  rules:
+    # L'API d'abord (préfixe le plus spécifique)
+    - matches:
+        - path: { type: PathPrefix, value: /api }
+      backendRefs:
+        - name: backend
+          port: 3000
+    # Puis la SPA
+    - matches:
+        - path: { type: PathPrefix, value: / }
+      backendRefs:
+        - name: frontend
+          port: 8080
