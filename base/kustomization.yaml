@@ -9,6 +9,7 @@ resources:
   - postgres-service.yaml
   - backend-deployment.yaml
   - frontend-deployment.yaml
-  - services.yaml
+  - backend-service.yaml
+  - frontend-service.yaml
   - httproute.yaml
   - networkpolicy.yaml
