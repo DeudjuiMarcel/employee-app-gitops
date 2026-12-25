@@ -17,12 +17,12 @@ spec:
         fsGroup: 1000
       containers:
         - name: backend
-          image: employee-app/backend      # tag injecté par Kustomize (overlay prod)
+          image: employee-app-backend # tag injecté par Kustomize (overlay prod)
           ports:
             - containerPort: 3000
           envFrom:
             - secretRef:
-                name: backend-secrets        # DATABASE_URL, JWT_SECRET (ESO → Vault)
+                name: backend-secrets # DATABASE_URL, JWT_SECRET (ESO → Vault)
           readinessProbe:
             httpGet: { path: /api/ready, port: 3000 }
             initialDelaySeconds: 5
@@ -33,7 +33,7 @@ spec:
             periodSeconds: 15
           resources:
             requests: { cpu: 50m, memory: 128Mi }
-            limits:   { cpu: 300m, memory: 256Mi }
+            limits: { cpu: 300m, memory: 256Mi }
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

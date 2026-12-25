@@ -13,10 +13,10 @@ spec:
     spec:
       securityContext:
         runAsNonRoot: true
-        runAsUser: 101            # uid nginx (image nginx-unprivileged)
+        runAsUser: 101 # uid nginx (image nginx-unprivileged)
       containers:
         - name: frontend
-          image: employee-app/frontend    # tag injecté par Kustomize (overlay prod)
+          image: employee-app-frontend # tag injecté par Kustomize (overlay prod)
           ports:
             - containerPort: 8080
           readinessProbe:
@@ -27,7 +27,7 @@ spec:
             initialDelaySeconds: 15
           resources:
             requests: { cpu: 25m, memory: 64Mi }
-            limits:   { cpu: 200m, memory: 128Mi }
+            limits: { cpu: 200m, memory: 128Mi }
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
